@@ -1,0 +1,146 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  darkMode: ["class"],
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        border: "hsl(var(--border))",
+        input: "hsl(var(--input))",
+        ring: "hsl(var(--ring))",
+        background: "hsl(var(--background))",
+        foreground: "hsl(var(--foreground))",
+        primary: {
+          DEFAULT: "hsl(var(--primary))",
+          foreground: "hsl(var(--primary-foreground))",
+        },
+        secondary: {
+          DEFAULT: "hsl(var(--secondary))",
+          foreground: "hsl(var(--secondary-foreground))",
+        },
+        destructive: {
+          DEFAULT: "hsl(var(--destructive) / <alpha-value>)",
+          foreground: "hsl(var(--destructive-foreground) / <alpha-value>)",
+        },
+        muted: {
+          DEFAULT: "hsl(var(--muted))",
+          foreground: "hsl(var(--muted-foreground))",
+        },
+        accent: {
+          DEFAULT: "hsl(var(--accent))",
+          foreground: "hsl(var(--accent-foreground))",
+        },
+        popover: {
+          DEFAULT: "hsl(var(--popover))",
+          foreground: "hsl(var(--popover-foreground))",
+        },
+        card: {
+          DEFAULT: "hsl(var(--card))",
+          foreground: "hsl(var(--card-foreground))",
+        },
+        sidebar: {
+          DEFAULT: "hsl(var(--sidebar-background))",
+          foreground: "hsl(var(--sidebar-foreground))",
+          primary: "hsl(var(--sidebar-primary))",
+          "primary-foreground": "hsl(var(--sidebar-primary-foreground))",
+          accent: "hsl(var(--sidebar-accent))",
+          "accent-foreground": "hsl(var(--sidebar-accent-foreground))",
+          border: "hsl(var(--sidebar-border))",
+          ring: "hsl(var(--sidebar-ring))",
+        },
+        "kozi-red": "#D84A3A",
+        "kozi-red-dark": "#C04335",
+        "kozi-cream": "#F6F1EA",
+        "kozi-brown": "#5A3A2B",
+        "kozi-matcha": "#7A8B6F",
+        "kozi-beige": "#E8DCCB",
+        "kozi-orange": "#E29B5B",
+        "kozi-offwhite": "#FAF8F4",
+        "kozi-text": "#3D2B24",
+        "kozi-text-secondary": "#7A6B63",
+        "kozi-text-muted": "#A89E98",
+        "kozi-red-light": "#F5E0DD",
+        "kozi-green-light": "#E8EDE5",
+        "kozi-brown-light": "#EDE5DD",
+        "kozi-navy": "#1A2B5E",
+        "kozi-mustard": "#D4A017",
+        "kozi-navy-light": "#EEF0F5",
+        "kozi-mustard-light": "#F5EBD4",
+      },
+      fontFamily: {
+        fredoka: ['Fredoka', 'Nunito', 'sans-serif'],
+        nunito: ['Nunito', 'Fredoka', 'sans-serif'],
+        inter: ['Inter', 'Plus Jakarta Sans', 'sans-serif'],
+        jakarta: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+      },
+      borderRadius: {
+        xl: "calc(var(--radius) + 4px)",
+        lg: "var(--radius)",
+        md: "calc(var(--radius) - 2px)",
+        sm: "calc(var(--radius) - 4px)",
+        xs: "calc(var(--radius) - 6px)",
+        "2xl": "20px",
+        "3xl": "28px",
+        "4xl": "40px",
+      },
+      boxShadow: {
+        xs: "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+        "kozi-sm": "0 2px 12px rgba(90,58,43,0.06)",
+        "kozi-md": "0 8px 32px rgba(90,58,43,0.10)",
+        "kozi-lg": "0 16px 48px rgba(90,58,43,0.14)",
+        "kozi-accent": "0 4px 20px rgba(216,74,58,0.20)",
+      },
+      keyframes: {
+        "accordion-down": {
+          from: { height: "0" },
+          to: { height: "var(--radix-accordion-content-height)" },
+        },
+        "accordion-up": {
+          from: { height: "var(--radix-accordion-content-height)" },
+          to: { height: "0" },
+        },
+        "caret-blink": {
+          "0%,70%,100%": { opacity: "1" },
+          "20%,50%": { opacity: "0" },
+        },
+        float: {
+          "0%, 100%": { transform: "translateY(-8px)" },
+          "50%": { transform: "translateY(8px)" },
+        },
+        "float-slow": {
+          "0%, 100%": { transform: "translateY(-6px)" },
+          "50%": { transform: "translateY(6px)" },
+        },
+        bounce: {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(8px)" },
+        },
+        "smoke-rise": {
+          "0%": { transform: "translateY(0) scale(1)", opacity: "0.6" },
+          "100%": { transform: "translateY(-40px) scale(1.2)", opacity: "0" },
+        },
+        twinkle: {
+          "0%, 100%": { opacity: "0.3" },
+          "50%": { opacity: "1" },
+        },
+        "spin-slow": {
+          from: { transform: "rotate(0deg)" },
+          to: { transform: "rotate(360deg)" },
+        },
+      },
+      animation: {
+        "accordion-down": "accordion-down 0.2s ease-out",
+        "accordion-up": "accordion-up 0.2s ease-out",
+        "caret-blink": "caret-blink 1.25s ease-out infinite",
+        float: "float 4s ease-in-out infinite",
+        "float-slow": "float-slow 5s ease-in-out infinite",
+        "float-fast": "float 3.5s ease-in-out infinite",
+        bounce: "bounce 2s ease-in-out infinite",
+        "smoke-rise": "smoke-rise 3s ease-out infinite",
+        twinkle: "twinkle 2s ease-in-out infinite",
+        "spin-slow": "spin-slow 30s linear infinite",
+      },
+    },
+  },
+  plugins: [require("tailwindcss-animate")],
+}

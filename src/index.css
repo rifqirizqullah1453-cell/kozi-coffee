@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Nunito:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 33% 97%;
+    --foreground: 18 32% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 18 32% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 18 32% 15%;
+    --primary: 6 65% 54%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 30 33% 94%;
+    --secondary-foreground: 18 32% 15%;
+    --muted: 30 33% 94%;
+    --muted-foreground: 20 9% 51%;
+    --accent: 30 33% 94%;
+    --accent-foreground: 18 32% 15%;
+    --destructive: 6 65% 54%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 30 20% 85%;
+    --input: 30 20% 85%;
+    --ring: 6 65% 54%;
+    --radius: 0.625rem;
+
+    /* KOZI Design Tokens */
+    --kozi-red: #D84A3A;
+    --kozi-red-dark: #C04335;
+    --kozi-red-light: #FDF0EF;
+    --kozi-brown: #5A3A2B;
+    --kozi-brown-light: #EDE5DD;
+    --kozi-cream: #FAF8F4;
+    --kozi-cream-dark: #F5F0E8;
+    --kozi-border: #E8DCCB;
+    --kozi-border-light: #F0E8D8;
+    --kozi-text-primary: #1A1A1A;
+    --kozi-text-secondary: #5A3A2B;
+    --kozi-text-tertiary: #7A6B63;
+    --kozi-text-muted: #A89E98;
+    --kozi-mustard: #D4A017;
+    --kozi-navy: #2B3A4E;
+    --kozi-success: #4CAF50;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--kozi-cream);
+    color: var(--kozi-text-primary);
+    overflow-x: hidden;
+  }
+
+  /* Selection color */
+  ::selection {
+    background-color: rgba(216, 74, 58, 0.2);
+    color: var(--kozi-brown);
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .font-fredoka {
+    font-family: 'Fredoka', sans-serif;
+  }
+
+  .font-inter {
+    font-family: 'Inter', sans-serif;
+  }
+
+  .font-nunito {
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+}
+
+/* Mobile optimizations */
+@layer base {
+  /* Prevent horizontal scroll on mobile */
+  html, body {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  /* Touch action optimization */
+  button, a {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Form inputs on mobile */
+  input, select, textarea {
+    font-size: 16px !important; /* Prevents iOS zoom on focus */
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+@media (max-width: 640px) {
+  ::-webkit-scrollbar {
+    width: 3px;
+  }
+}
+
+::-webkit-scrollbar-track {
+  background: var(--kozi-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--kozi-border);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--kozi-red);
+}
+
+/* Keyframes */
+@keyframes scaleIn {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
